@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="slides-format" content="viewport">
+    <title>CEO Leadership Scaling Strategy – Center for Strong Public Schools</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+        @theme {
+            --color-bg: #0d1b2a;
+            --color-bg-deep: #060e16;
+            --color-surface: #1a2d42;
+            --color-text: #f0f6ff;
+            --color-text-secondary: #b8cce0;
+            --color-text-muted: #7a9bb8;
+            --color-accent-1: #f5a623;
+            --color-accent-2: #4fc3f7;
+            --color-accent-3: #66bb6a;
+            --color-glass-bg: rgba(255,255,255,0.06);
+            --color-glass-border: rgba(255,255,255,0.09);
+            --color-vignette: rgba(0,0,0,0.45);
+            --font-display: "Playfair Display", serif;
+            --font-body: "DM Sans", sans-serif;
+        }
+    </style>
+
+    <style>
+        :root {
+            --color-bg: #0d1b2a;
+            --color-text: #f0f6ff;
+            --glow-color-rgb: 245,166,35;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { background: var(--color-bg); margin: 0; }
+        body { font-family: "DM Sans", sans-serif; color: var(--color-text); overflow: hidden; height: 100vh; width: 100vw; }
+        .deck { width: 100vw; height: 100vh; position: relative; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--color-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transform: scale(0.95); transition: opacity 0.7s ease, transform 0.7s ease; pointer-events: none; overflow: hidden; }
+        .slide.active { opacity: 1; transform: scale(1); pointer-events: all; }
+        .slide > .content { position: relative; z-index: 2; width: 100%; max-width: 1150px; padding: clamp(1.2rem, 3vw, 3.5rem); }
+        .nav-controls { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; z-index: 100; background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); padding: 8px 20px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.09); }
+        .nav-btn { width: 36px; height: 36px; border: none; background: rgba(255,255,255,0.06); color: #f5a623; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+        .nav-btn:hover { background: rgba(255,255,255,0.12); }
+        .slide-dots { display: flex; gap: 7px; }
+        .slide-dots .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.15); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+        .slide-dots .dot.active { background: #f5a623; transform: scale(1.3); }
+        .slide-counter { font-size: 0.75rem; color: #7a9bb8; min-width: 38px; text-align: center; }
+        .reveal { opacity: 0; transform: translateY(20px); }
+
+        .text-glow { text-shadow: 0 0 20px rgba(245,166,35,0.5), 0 0 40px rgba(245,166,35,0.2); }
+        .stat-glow { text-shadow: 0 0 30px rgba(245,166,35,0.6), 0 0 60px rgba(245,166,35,0.25); }
+        @keyframes glow-pulse {
+            0%, 100% { text-shadow: 0 0 20px rgba(245,166,35,0.5), 0 0 40px rgba(245,166,35,0.2); }
+            50% { text-shadow: 0 0 30px rgba(245,166,35,0.8), 0 0 60px rgba(245,166,35,0.3); }
+        }
+        .glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+
+        @keyframes float-slow {
+            0% { transform: translate(0,0) scale(1); }
+            25% { transform: translate(60px,-50px) scale(1.12); }
+            50% { transform: translate(-40px,40px) scale(0.9); }
+            75% { transform: translate(50px,20px) scale(1.08); }
+            100% { transform: translate(0,0) scale(1); }
+        }
+        @keyframes float-drift {
+            0% { transform: translate(0,0) scale(1) rotate(0deg); }
+            33% { transform: translate(-50px,-60px) scale(1.15) rotate(3deg); }
+            66% { transform: translate(40px,30px) scale(0.88) rotate(-2deg); }
+            100% { transform: translate(0,0) scale(1) rotate(0deg); }
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+        .gradient-mesh { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); animation: float-slow 10s ease-in-out infinite; }
+        .blob:nth-child(2) { animation: float-drift 14s ease-in-out infinite; }
+        .blob:nth-child(3) { animation: float-slow 18s ease-in-out infinite reverse; }
+
+        .slide::before {
+            content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            background-repeat: repeat; background-size: 256px 256px; opacity: 0.03; mix-blend-mode: overlay;
+        }
+        .slide::after {
+            content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 50%, var(--color-vignette) 100%);
+        }
+
+        .bar-fill { border-radius: 4px; height: 100%; }
+        .bar-track { background: rgba(255,255,255,0.08); border-radius: 4px; height: 10px; overflow: hidden; }
+
+        /* Mind Map */
+        .mm-node { border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; position: absolute; transform: translate(-50%, -50%); cursor: default; }
+        .mm-line { position: absolute; background: rgba(245,166,35,0.35); transform-origin: left center; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="mouse-spotlight" style="position:fixed;inset:0;z-index:99;pointer-events:none;"></div>
+
+<div class="deck">
+
+    <!-- SLIDE 1: TITLE -->
+    <div class="slide active" data-slide="1">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:520px;height:520px;top:-120px;right:-100px;background:#f5a623;opacity:0.14;"></div>
+            <div class="blob" style="width:320px;height:320px;bottom:-80px;left:-60px;background:#4fc3f7;opacity:0.11;"></div>
+            <div class="blob" style="width:220px;height:220px;top:45%;left:12%;background:#66bb6a;opacity:0.09;"></div>
+        </div>
+        <canvas class="particle-canvas" style="position:absolute;inset:0;z-index:1;"></canvas>
+        <div class="content text-center">
+            <div class="text-[72px] mb-4 animate-[float_3s_ease-in-out_infinite]">🏫</div>
+            <h1 class="font-display text-[clamp(2.2rem,5vw,4.2rem)] font-black bg-linear-to-br from-accent-1 via-accent-2 to-accent-1 bg-clip-text text-transparent tracking-tight mb-3 reveal">CEO Leadership Scaling Strategy</h1>
+            <p class="text-[clamp(0.85rem,1.4vw,1.2rem)] font-light text-text-muted tracking-[5px] uppercase mb-6 reveal">Center for Strong Public Schools · Action Fund</p>
+            <div class="flex justify-center gap-6 flex-wrap reveal">
+                <span class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-full px-5 py-2 text-sm text-accent-1 font-semibold">5 States · DC · GA · TX · TN · AL</span>
+                <span class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-full px-5 py-2 text-sm text-accent-2 font-semibold">3 Executive Directors</span>
+                <span class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-full px-5 py-2 text-sm text-accent-3 font-semibold">Dual 501(c)(3) · 501(c)(4)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: Current State Audit -->
+    <div class="slide" data-slide="2">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:360px;height:360px;top:-80px;right:-80px;background:#f5a623;opacity:0.08;"></div>
+            <div class="blob" style="width:250px;height:250px;bottom:-60px;left:-40px;background:#4fc3f7;opacity:0.06;"></div>
+        </div>
+        <div class="content">
+            <p class="text-accent-1 uppercase tracking-[4px] text-xs font-semibold mb-2 reveal">Current State Assessment</p>
+            <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold mb-6 reveal">Where Alisha's Time Is Going Today</h2>
+            <div class="grid grid-cols-2 gap-6 reveal">
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-6">
+                    <p class="text-text-muted text-xs uppercase tracking-wider mb-4">Current Allocation</p>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-sm font-semibold text-text">Legislative & Political Engagement</span>
+                                <span class="text-accent-1 font-bold text-sm">70%</span>
+                            </div>
+                            <div class="bar-track"><div class="bar-fill bg-linear-to-r from-accent-1 to-amber-400" data-width="70" style="width:0%;"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-sm font-semibold text-text">HR, Development & Fundraising</span>
+                                <span class="text-accent-2 font-bold text-sm">10%</span>
+                            </div>
+                            <div class="bar-track"><div class="bar-fill bg-linear-to-r from-accent-2 to-sky-400" data-width="10" style="width:0%;"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-sm font-semibold text-text">Board Governance & Management</span>
+                                <span class="text-accent-2 font-bold text-sm">10%</span>
+                            </div>
+                            <div class="bar-track"><div class="bar-fill bg-linear-to-r from-accent-2 to-sky-400" data-width="10" style="width:0%;"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-sm font-semibold text-text">Communications, Media & Partnerships</span>
+                                <span class="text-accent-3 font-bold text-sm">10%</span>
+                            </div>
+                            <div class="bar-track"><div class="bar-fill bg-linear-to-r from-accent-3 to-green-400" data-width="10" style="width:0%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 border-l-4 border-l-red-400">
+                        <p class="text-red-400 text-xs font-bold uppercase tracking-wider mb-1">⚠ Structural Risk</p>
+                        <p class="text-text-secondary text-sm">A single leader absorbing 70% legislative/political load while also serving as CEO of two entities creates extreme single-point-of-failure risk.</p>
+                    </div>
+                    <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 border-l-4 border-l-amber-400">
+                        <p class="text-accent-1 text-xs font-bold uppercase tracking-wider mb-1">⚡ Time Debt</p>
+                        <p class="text-text-secondary text-sm">Events + convenings = ~120 hours annually. Calendar mgmt, travel, meeting prep consume hours that don't generate strategic return.</p>
+                    </div>
+                    <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 border-l-4 border-l-sky-400">
+                        <p class="text-accent-2 text-xs font-bold uppercase tracking-wider mb-1">📊 The Gap</p>
+                        <p class="text-text-secondary text-sm">Fundraising at 10% is critically under-resourced for org scaling — industry benchmark for nonprofit CEOs is 25–40% on development.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: What Should NEVER Reach Her Desk -->
+    <div class="slide" data-slide="3">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:380px;height:380px;top:-90px;left:-90px;background:#f5a623;opacity:0.09;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-60px;right:-50px;background:#66bb6a;opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <p class="text-accent-1 uppercase tracking-[4px] text-xs font-semibold mb-2 reveal">Decision Architecture</p>
+            <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold mb-2 reveal">What Should Never Reach Alisha's Desk</h2>
+            <p class="text-text-muted text-sm mb-5 reveal">Apply the Decision Diet: Delete 50% · Delegate 40% · Decide 10%</p>
+            <div class="grid grid-cols-3 gap-4 reveal">
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 hover:-translate-y-1 transition">
+                    <div class="text-3xl mb-2">🗑️</div>
+                    <p class="text-red-400 font-bold text-sm uppercase tracking-wide mb-3">STOP DOING (CEO Stops Now)</p>
+                    <ul class="text-text-secondary text-xs space-y-2">
+                        <li>• Scheduling own calendar & travel logistics</li>
+                        <li>• Approving routine vendor invoices under $2,500</li>
+                        <li>• Attending meetings where she is optional/FYI</li>
+                        <li>• Drafting routine social media posts</li>
+                        <li>• First-round candidate screening for program staff</li>
+                        <li>• Event logistics coordination (venue, catering, A/V)</li>
+                        <li>• Responding to general inquiry emails</li>
+                    </ul>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 hover:-translate-y-1 transition">
+                    <div class="text-3xl mb-2">📤</div>
+                    <p class="text-accent-1 font-bold text-sm uppercase tracking-wide mb-3">DELEGATE TO EDs (Authority + Responsibility)</p>
+                    <ul class="text-text-secondary text-xs space-y-2">
+                        <li>• State-level advocacy strategy & execution</li>
+                        <li>• In-state stakeholder relationship mgmt</li>
+                        <li>• Local political engagement & coalition building</li>
+                        <li>• Program team performance management</li>
+                        <li>• State budget tracking & reallocation requests</li>
+                        <li>• In-state media/press response & quotes</li>
+                        <li>• Quarterly convening execution within their state</li>
+                    </ul>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 hover:-translate-y-1 transition">
+                    <div class="text-3xl mb-2">👑</div>
+                    <p class="text-accent-3 font-bold text-sm uppercase tracking-wide mb-3">CEO DECIDES ONLY (Alisha Retains)</p>
+                    <ul class="text-text-secondary text-xs space-y-2">
+                        <li>• Org-wide vision, strategy & theory of change</li>
+                        <li>• Key hires (ED-level and above)</li>
+                        <li>• National political endorsements & positioning</li>
+                        <li>• Capital allocation over $10K</li>
+                        <li>• Board relationships & governance</li>
+                        <li>• National funder relationships & major gifts</li>
+                        <li>• Culture standards & values enforcement</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: ED Reorganization -->
+    <div class="slide" data-slide="4">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:350px;height:350px;top:-80px;right:-70px;background:#4fc3f7;opacity:0.09;"></div>
+            <div class="blob" style="width:240px;height:240px;bottom:-55px;left:-40px;background:#f5a623;opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <p class="text-accent-2 uppercase tracking-[4px] text-xs font-semibold mb-2 reveal">Structural Redesign</p>
+            <h2 class="font-display text-[clamp(1.7rem,3.8vw,2.6rem)] font-bold mb-2 reveal">ED Accountability Reorganization</h2>
+            <p class="text-text-muted text-xs mb-5 reveal">Assumption: No new hires. Redistribution of existing 3 EDs across 5 states + DC.</p>
+            <div class="grid grid-cols-3 gap-4 reveal">
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 hover:-translate-y-1 transition">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-accent-1 flex items-center justify-center text-bg text-sm font-black">ED1</div>
+                        <div>
+                            <p class="font-bold text-sm text-text">Southern Advocacy Portfolio</p>
+                            <p class="text-text-muted text-xs">GA + AL</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-xs text-text-secondary">
+                        <p class="font-semibold text-accent-1">Owns:</p>
+                        <p>• All legislative engagement in GA & AL</p>
+                        <p>• Political coalition & candidate vetting</p>
+                        <p>• In-state funder cultivation (major donors)</p>
+                        <p>• State staff performance & HR</p>
+                        <p>• Quarterly in-state convenings (execution)</p>
+                        <p class="font-semibold text-accent-1 mt-2">Reports to CEO:</p>
+                        <p>• Monthly: Budget variance + advocacy wins</p>
+                        <p>• Quarterly: OKR scorecard</p>
+                    </div>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 hover:-translate-y-1 transition">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-accent-2 flex items-center justify-center text-bg text-sm font-black">ED2</div>
+                        <div>
+                            <p class="font-bold text-sm text-text">Central & Policy Portfolio</p>
+                            <p class="text-text-muted text-xs">TX + TN</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-xs text-text-secondary">
+                        <p class="font-semibold text-accent-2">Owns:</p>
+                        <p>• Legislative strategy TX & TN</p>
+                        <p>• Policy research coordination</p>
+                        <p>• Action Fund political engagement (c4)</p>
+                        <p>• State staff performance & HR</p>
+                        <p>• Cross-state policy learning sessions</p>
+                        <p class="font-semibold text-accent-2 mt-2">Reports to CEO:</p>
+                        <p>• Monthly: Legislative tracker + wins</p>
+                        <p>• Quarterly: OKR scorecard</p>
+                    </div>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 hover:-translate-y-1 transition">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-8 h-8 rounded-full bg-accent-3 flex items-center justify-center text-bg text-sm font-black">ED3</div>
+                        <div>
+                            <p class="font-bold text-sm text-text">National & Development Portfolio</p>
+                            <p class="text-text-muted text-xs">DC + National</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-xs text-text-secondary">
+                        <p class="font-semibold text-accent-3">Owns:</p>
+                        <p>• Federal policy relationships & DC engagement</p>
+                        <p>• National partnerships & coalitions</p>
+                        <p>• Development support (grants pipeline)</p>
+                        <p>• Annual convening (lead planner, 120 hrs)</p>
+                        <p>• Cross-org communications support</p>
+                        <p class="font-semibold text-accent-3 mt-2">Reports to CEO:</p>
+                        <p>• Monthly: Grants pipeline + partner updates</p>
+                        <p>• Quarterly: OKR scorecard</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-4 reveal">
+                <p class="text-xs text-text-muted">🔑 <span class="text-accent-1 font-semibold">Alisha's 2 states (assigned to her portfolio):</span> She remains the political face in those 2 states but delegates operational execution to the respective ED. Her role = external champion, not operational manager.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: Culture + ED Responsiveness -->
+    <div class="slide" data-slide="5">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:400px;height:400px;top:-100px;left:-80px;background:#66bb6a;opacity:0.09;"></div>
+            <div class="blob" style="width:280px;height:280px;bottom:-70px;right:-50px;background:#f5a623;opacity:0.07;"></div>
+        </div>
+        <canvas class="particle-canvas-ambient" style="position:absolute;inset:0;z-index:1;"></canvas>
+        <div class="content">
+            <p class="text-accent-3 uppercase tracking-[4px] text-xs font-semibold mb-2 reveal">Culture Transformation</p>
+            <h2 class="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-bold mb-5 reveal">Fixing the ED Responsiveness Problem</h2>
+            <div class="grid grid-cols-2 gap-6 reveal">
+                <div class="flex flex-col gap-4">
+                    <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 border-l-4 border-l-red-400">
+                        <p class="text-red-400 font-bold text-xs uppercase tracking-wider mb-2">Root Cause Analysis</p>
+                        <ul class="text-text-secondary text-sm space-y-1.5">
+                            <li>• No defined response-time expectations or norms</li>
+                            <li>• Unclear authority → EDs wait for CEO approval on routine matters</li>
+                            <li>• Possible role ambiguity — EDs unsure what they truly own</li>
+                            <li>• Cultural norm of "checking in" vs. executing independently</li>
+                        </ul>
+                    </div>
+                    <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 border-l-4 border-l-accent-1">
+                        <p class="text-accent-1 font-bold text-xs uppercase tracking-wider mb-2">Non-Negotiable Communication Standards</p>
+                        <ul class="text-text-secondary text-sm space-y-1.5">
+                            <li>• <span class="text-text font-semibold">Urgent:</span> Same-day response (4 hrs max)</li>
+                            <li>• <span class="text-text font-semibold">Standard:</span> Within 24 business hours</li>
+                            <li>• <span class="text-text font-semibold">FYI/Async:</span> Acknowledge within 48 hrs</li>
+                            <li>• <span class="text-text font-semibold">No response = blocked decision:</span> CEO escalates immediately</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 border-l-4 border-l-accent-2">
+                        <p class="text-accent-2 font-bold text-xs uppercase tracking-wider mb-2">Culture Reset Protocol (90-Day)</p>
+                        <ul class="text-text-secondary text-sm space-y-1.5">
+                            <li>• Hold individual ED "Authority & Accountability" sessions — redefine what they truly own</li>
+                            <li>• Introduce weekly async "Pulse Check" (Loom video or written): 3 wins, 1 blocker, 1 ask</li>
+                            <li>• Bi-weekly ED leadership team call (all 3 EDs + CEO) — no staff, real talk</li>
+                            <li>• Implement visible OKR dashboard (Asana, Monday, or Notion) — all EDs update weekly</li>
+                        </ul>
+                    </div>
+                    <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 border-l-4 border-l-accent-3">
+                        <p class="text-accent-3 font-bold text-xs uppercase tracking-wider mb-2">Consequence Framework (If No Change)</p>
+                        <ul class="text-text-secondary text-sm space-y-1.5">
+                            <li>• 30-day documented performance conversation</li>
+                            <li>• 60-day PIP with specific responsiveness metrics</li>
+                            <li>• 90-day decision point — role restructure or separation</li>
+                            <li>• Board informed if pattern persists beyond 90 days</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: Virtual Team Management -->
+    <div class="slide" data-slide="6">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:380px;height:380px;top:-90px;right:-80px;background:#4fc3f7;opacity:0.09;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-60px;left:-45px;background:#66bb6a;opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <p class="text-accent-2 uppercase tracking-[4px] text-xs font-semibold mb-2 reveal">Virtual Team Excellence</p>
+            <h2 class="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-bold mb-5 reveal">Managing & Elevating the Multi-State Virtual Team</h2>
+            <div class="grid grid-cols-3 gap-4 reveal">
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 hover:-translate-y-1 transition">
+                    <div class="text-2xl mb-3">🛠️</div>
+                    <p class="font-bold text-sm text-accent-1 mb-3">Tech Stack (Right-Size)</p>
+                    <ul class="text-text-secondary text-xs space-y-2">
+                        <li><span class="text-text font-semibold">Slack/Teams</span> — async daily comms by channel (state + function)</li>
+                        <li><span class="text-text font-semibold">Asana or Monday.com</span> — OKR & project tracking, visible to all</li>
+                        <li><span class="text-text font-semibold">Loom</span> — async video updates (5-min pulse checks)</li>
+                        <li><span class="text-text font-semibold">Zoom</span> — reserved for strategic discussions only</li>
+                        <li><span class="text-text font-semibold">Google Workspace</span> — shared drive with naming conventions</li>
+                    </ul>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 hover:-translate-y-1 transition">
+                    <div class="text-2xl mb-3">🗓️</div>
+                    <p class="font-bold text-sm text-accent-2 mb-3">Rhythm of Accountability</p>
+                    <ul class="text-text-secondary text-xs space-y-2">
+                        <li><span class="text-text font-semibold">Daily:</span> Async Slack check-in (team-wide)</li>
+                        <li><span class="text-text font-semibold">Weekly:</span> 30-min 1:1 CEO ↔ each ED (rotating focus)</li>
+                        <li><span class="text-text font-semibold">Bi-weekly:</span> All-ED leadership huddle (30 min)</li>
+                        <li><span class="text-text font-semibold">Monthly:</span> Full team town hall (mission focus)</li>
+                        <li><span class="text-text font-semibold">Quarterly:</span> In-person ED retreat (strategy + culture)</li>
+                        <li><span class="text-text font-semibold">Annual:</span> Org-wide convening (all staff + stakeholders)</li>
+                    </ul>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5 hover:-translate-y-1 transition">
+                    <div class="text-2xl mb-3">🏆</div>
+                    <p class="font-bold text-sm text-accent-3 mb-3">Elevating Distributed Leaders</p>
+                    <ul class="text-text-secondary text-xs space-y-2">
+                        <li><span class="text-text font-semibold">State authority:</span> EDs are the face of the org in their states — all press inquiries routed to them first</li>
+                        <li><span class="text-text font-semibold">Peer learning:</span> EDs rotate as guest facilitator on team calls — share wins & lessons</li>
+                        <li><span class="text-text font-semibold">Visibility:</span> Feature ED wins in funder updates & board decks</li>
+                        <li><span class="text-text font-semibold">Development:</span> Each ED gets $2K annual PD budget + 1 national conference</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-4 bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-4 reveal">
+                <p class="text-xs text-text-muted">⚡ <span class="text-accent-1 font-semibold">Social Media Integration:</span> The newly hired social media consultant reports to ED3 (National Portfolio) for content creation — but Alisha approves only national campaigns and crisis messaging. All state-level content is owned by respective EDs within brand guidelines.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: 30-Day Action Plan -->
+    <div class="slide" data-slide="7">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:360px;height:360px;top:-80px;right:-70px;background:#f5a623;opacity:0.1;"></div>
+            <div class="blob" style="width:240px;height:240px;bottom:-55px;left:-40px;background:#4fc3f7;opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <p class="text-accent-1 uppercase tracking-[4px] text-xs font-semibold mb-2 reveal">Phase 1</p>
+            <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold mb-1 reveal">30-Day Action Plan</h2>
+            <p class="text-text-muted text-sm mb-5 reveal">Foundation-setting — stop the bleeding, establish structure</p>
+            <div class="flex flex-col gap-3 reveal">
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-1 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">1</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Conduct CEO Time Audit → Build Stop-Doing List</p>
+                        <p class="text-text-secondary text-xs mt-1">Track every task for 2 weeks. Identify anything that someone else could handle at 80% quality. Create a formal "CEO Stop-Doing" document. Share with EDs.</p>
+                    </div>
+                    <span class="text-accent-1 text-xs font-bold flex-shrink-0">Week 1–2</span>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-1 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">2</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Hold Individual ED Authority Conversations</p>
+                        <p class="text-text-secondary text-xs mt-1">1:1 session with each ED: redefine their portfolio, give explicit decision-making authority, set communication standards. Document in writing. No ambiguity.</p>
+                    </div>
+                    <span class="text-accent-1 text-xs font-bold flex-shrink-0">Week 2–3</span>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-1 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">3</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Stand Up a Single Project Management Tool</p>
+                        <p class="text-text-secondary text-xs mt-1">Implement Asana, Notion, or Monday.com. Migrate all in-flight projects. EDs own their project boards. This eliminates "where does this stand?" emails to CEO.</p>
+                    </div>
+                    <span class="text-accent-1 text-xs font-bold flex-shrink-0">Week 2–3</span>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-1 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">4</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Block CEO Strategic Time on the Calendar</p>
+                        <p class="text-text-secondary text-xs mt-1">Protect 8 hrs/week for fundraising & development. Block 2 hrs/week for board relationships. No meetings booked in these windows without CEO approval.</p>
+                    </div>
+                    <span class="text-accent-1 text-xs font-bold flex-shrink-0">Week 3</span>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-1 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">5</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Draft Events & Convenings SOP + Assign ED Lead</p>
+                        <p class="text-text-secondary text-xs mt-1">Transfer all ~120 hrs of event coordination to ED3 (National Portfolio). Build a reusable run-of-show template. Alisha attends and speaks — does not plan.</p>
+                    </div>
+                    <span class="text-accent-1 text-xs font-bold flex-shrink-0">Week 4</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: 90-Day Action Plan -->
+    <div class="slide" data-slide="8">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:360px;height:360px;top:-80px;left:-70px;background:#4fc3f7;opacity:0.09;"></div>
+            <div class="blob" style="width:240px;height:240px;bottom:-55px;right:-40px;background:#66bb6a;opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <p class="text-accent-2 uppercase tracking-[4px] text-xs font-semibold mb-2 reveal">Phase 2</p>
+            <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold mb-1 reveal">90-Day Action Plan</h2>
+            <p class="text-text-muted text-sm mb-5 reveal">Systems-building — create sustainable operating rhythms</p>
+            <div class="flex flex-col gap-3 reveal">
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-2 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">1</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Launch OKR System for All 3 EDs</p>
+                        <p class="text-text-secondary text-xs mt-1">Define 3–4 Objectives + 3 Key Results per ED per quarter. Align to org mission. Review bi-weekly. EDs self-report. CEO reviews weekly dashboard, not individual emails.</p>
+                    </div>
+                    <span class="text-accent-2 text-xs font-bold flex-shrink-0">Day 31–45</span>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-2 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">2</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Build a Fundraising Dashboard + Funder Relationship Map</p>
+                        <p class="text-text-secondary text-xs mt-1">Audit current funders, lapsed donors, and prospects. Assign relationship owners. CEO focuses on top 10 national funders. EDs own in-state cultivation. Use CRM (Salesforce Nonprofit or DonorSearch).</p>
+                    </div>
+                    <span class="text-accent-2 text-xs font-bold flex-shrink-0">Day 45–60</span>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-2 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">3</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Conduct First ED Performance Reviews Using New Framework</p>
+                        <p class="text-text-secondary text-xs mt-1">Review each ED against their portfolio accountabilities, OKR progress, and communication standards. Address responsiveness gaps explicitly, in writing, with clear expectations going forward.</p>
+                    </div>
+                    <span class="text-accent-2 text-xs font-bold flex-shrink-0">Day 60–75</span>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-2 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">4</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Deploy Social Media Strategy with Consultant</p>
+                        <p class="text-text-secondary text-xs mt-1">Consultant delivers 90-day content calendar. Approve brand voice guidelines. EDs review state-specific content. CEO approves only national campaigns. Reduce CEO social media time by 80%.</p>
+                    </div>
+                    <span class="text-accent-2 text-xs font-bold flex-shrink-0">Day 60–75</span>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-2 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">5</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Host First Quarterly In-Person ED Leadership Retreat</p>
+                        <p class="text-text-secondary text-xs mt-1">Full day: celebrate wins, audit what's not working, co-create Q3 priorities, reinforce culture norms. This is the investment in culture that prevents the need for crisis management later.</p>
+                    </div>
+                    <span class="text-accent-2 text-xs font-bold flex-shrink-0">Day 75–90</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: 120-Day Action Plan -->
+    <div class="slide" data-slide="9">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:360px;height:360px;top:-80px;right:-70px;background:#66bb6a;opacity:0.1;"></div>
+            <div class="blob" style="width:240px;height:240px;bottom:-55px;left:-40px;background:#f5a623;opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <p class="text-accent-3 uppercase tracking-[4px] text-xs font-semibold mb-2 reveal">Phase 3</p>
+            <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold mb-1 reveal">120-Day Action Plan</h2>
+            <p class="text-text-muted text-sm mb-5 reveal">Scaling — optimize, elevate, and build for the next 18 months</p>
+            <div class="flex flex-col gap-3 reveal">
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-3 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">1</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Develop a Board Engagement & Governance Roadmap</p>
+                        <p class="text-text-secondary text-xs mt-1">Create a board committee structure that offloads CEO governance load. Committees: Finance, Governance, Programs, Development. Each committee chair reports to Board Chair — not CEO directly.</p>
+                    </div>
+                    <span class="text-accent-3 text-xs font-bold flex-shrink-0">Day 91–105</span>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-3 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">2</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Realign CEO Time Allocation to Ideal State (25-40% Fundraising)</p>
+                        <p class="text-text-secondary text-xs mt-1">Target: 30% fundraising/development · 25% legislative strategy (national) · 20% board + external affairs · 15% staff leadership · 10% CEO admin. Measure monthly. Adjust quarterly.</p>
+                    </div>
+                    <span class="text-accent-3 text-xs font-bold flex-shrink-0">Day 100–110</span>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-3 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">3</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Publish an Annual Organizational Impact Report</p>
+                        <p class="text-text-secondary text-xs mt-1">ED3 leads production. Alisha writes the CEO letter. Social media consultant handles distribution. Document: legislative wins, students impacted, states moved, funder stewardship. Double as fundraising asset.</p>
+                    </div>
+                    <span class="text-accent-3 text-xs font-bold flex-shrink-0">Day 100–115</span>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-3 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">4</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Evaluate ED Performance + Refine Role Structures</p>
+                        <p class="text-text-secondary text-xs mt-1">120-day mark: formal review of all 3 EDs. EDs who are thriving — increase their authority and resource access. EDs not meeting standards — escalate to PIP. Board informed of leadership health.</p>
+                    </div>
+                    <span class="text-accent-3 text-xs font-bold flex-shrink-0">Day 110–120</span>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4 flex gap-4 items-start hover:-translate-y-0.5 transition">
+                    <div class="w-8 h-8 rounded-full bg-accent-3 flex-shrink-0 flex items-center justify-center text-bg font-black text-sm">5</div>
+                    <div>
+                        <p class="font-bold text-text text-sm">Present 18-Month Organizational Scaling Plan to Board</p>
+                        <p class="text-text-secondary text-xs mt-1">Bring board a vision document: staff growth scenario analysis, budget projections, new state expansion criteria, succession planning, and dual-entity governance health check. CEO is architect, not firefighter.</p>
+                    </div>
+                    <span class="text-accent-3 text-xs font-bold flex-shrink-0">Day 115–120</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: MIND MAP -->
+    <div class="slide" data-slide="10">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:500px;height:500px;top:-150px;left:-150px;background:#f5a623;opacity:0.07;"></div>
+            <div class="blob" style="width:400px;height:400px;bottom:-120px;right:-120px;background:#4fc3f7;opacity:0.07;"></div>
+            <div class="blob" style="width:300px;height:300px;top:30%;right:30%;background:#66bb6a;opacity:0.05;"></div>
+        </div>
+        <canvas class="particle-canvas-ambient" style="position:absolute;inset:0;z-index:1;"></canvas>
+        <div class="content" style="max-width:100%;padding:1rem 2rem;">
+            <p class="text-accent-1 uppercase tracking-[4px] text-xs font-semibold mb-1 reveal text-center">Organizational Mind Map</p>
+            <h2 class="font-display text-[clamp(1.4rem,3vw,2.2rem)] font-bold mb-3 reveal text-center">How Everything Connects</h2>
+            <div class="reveal" style="position:relative;width:100%;height:480px;">
+                <svg width="100%" height="100%" viewBox="0 0 1100 480" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;">
+                    <!-- Center Node -->
+                    <circle cx="550" cy="240" r="60" fill="#f5a623" fill-opacity="0.15" stroke="#f5a623" stroke-width="2"/>
+                    <text x="550" y="234" text-anchor="middle" fill="#f5a623" font-family="DM Sans" font-size="11" font-weight="700">ALISHA</text>
+                    <text x="550" y="248" text-anchor="middle" fill="#f5a623" font-family="DM Sans" font-size="10">CEO / c3 + c4</text>
+
+                    <!-- === BRANCHES === -->
+
+                    <!-- Branch 1: Legislative & Political (top) -->
+                    <line x1="550" y1="180" x2="550" y2="110" stroke="#f5a623" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+                    <circle cx="550" cy="80" r="32" fill="#f5a623" fill-opacity="0.12" stroke="#f5a623" stroke-width="1.5"/>
+                    <text x="550" y="76" text-anchor="middle" fill="#f5a623" font-family="DM Sans" font-size="9" font-weight="700">Legislative</text>
+                    <text x="550" y="88" text-anchor="middle" fill="#f5a623" font-family="DM Sans" font-size="8">70% → EDs</text>
+                    <!-- sub: ED1 -->
+                    <line x1="520" y1="62" x2="435" y2="38" stroke="#f5a623" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+                    <circle cx="410" cy="30" r="22" fill="#1a2d42" stroke="#f5a623" stroke-width="1"/>
+                    <text x="410" y="27" text-anchor="middle" fill="#f5a623" font-family="DM Sans" font-size="8">ED1</text>
+                    <text x="410" y="37" text-anchor="middle" fill="#b8cce0" font-family="DM Sans" font-size="7">GA · AL</text>
+                    <!-- sub: ED2 -->
+                    <line x1="550" y1="48" x2="550" y2="22" stroke="#f5a623" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+                    <circle cx="550" cy="14" r="22" fill="#1a2d42" stroke="#f5a623" stroke-width="1"/>
+                    <text x="550" y="11" text-anchor="middle" fill="#f5a623" font-family="DM Sans" font-size="8">ED2</text>
+                    <text x="550" y="21" text-anchor="middle" fill="#b8cce0" font-family="DM Sans" font-size="7">TX · TN</text>
+                    <!-- sub: ED3 -->
+                    <line x1="580" y1="62" x2="665" y2="38" stroke="#f5a623" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+                    <circle cx="690" cy="30" r="22" fill="#1a2d42" stroke="#f5a623" stroke-width="1"/>
+                    <text x="690" y="27" text-anchor="middle" fill="#f5a623" font-family="DM Sans" font-size="8">ED3</text>
+                    <text x="690" y="37" text-anchor="middle" fill="#b8cce0" font-family="DM Sans" font-size="7">DC · Natl</text>
+
+                    <!-- Branch 2: Fundraising (top-right) -->
+                    <line x1="600" y1="200" x2="720" y2="140" stroke="#4fc3f7" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+                    <circle cx="755" cy="122" r="36" fill="#4fc3f7" fill-opacity="0.12" stroke="#4fc3f7" stroke-width="1.5"/>
+                    <text x="755" y="118" text-anchor="middle" fill="#4fc3f7" font-family="DM Sans" font-size="9" font-weight="700">Development</text>
+                    <text x="755" y="130" text-anchor="middle" fill="#4fc3f7" font-family="DM Sans" font-size="8">Target: 30%</text>
+                    <!-- sub -->
+                    <line x1="789" y1="122" x2="870" y2="98" stroke="#4fc3f7" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+                    <rect x="872" y="82" rx="8" width="82" height="32" fill="#1a2d42" stroke="#4fc3f7" stroke-width="1"/>
+                    <text x="913" y="96" text-anchor="middle" fill="#4fc3f7" font-family="DM Sans" font-size="8">National Funders</text>
+                    <text x="913" y="107" text-anchor="middle" fill="#b8cce0" font-family="DM Sans" font-size="7">CEO owns top 10</text>
+                    <line x1="789" y1="130" x2="870" y2="148" stroke="#4fc3f7" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+                    <rect x="872" y="136" rx="8" width="82" height="28" fill="#1a2d42" stroke="#4fc3f7" stroke-width="1"/>
+                    <text x="913" y="150" text-anchor="middle" fill="#4fc3f7" font-family="DM Sans" font-size="8">In-State Donors</text>
+                    <text x="913" y="160" text-anchor="middle" fill="#b8cce0" font-family="DM Sans" font-size="7">EDs own</text>
+
+                    <!-- Branch 3: Board (right) -->
+                    <line x1="608" y1="240" x2="750" y2="240" stroke="#66bb6a" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+                    <circle cx="790" cy="240" r="36" fill="#66bb6a" fill-opacity="0.12" stroke="#66bb6a" stroke-width="1.5"/>
+                    <text x="790" y="236" text-anchor="middle" fill="#66bb6a" font-family="DM Sans" font-size="9" font-weight="700">Board</text>
+                    <text x="790" y="248" text-anchor="middle" fill="#66bb6a" font-family="DM Sans" font-size="8">Governance</text>
+                    <!-- sub -->
+                    <line x1="826" y1="230" x2="900" y2="210" stroke="#66bb6a" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+                    <rect x="902" y="198" rx="8" width="78" height="28" fill="#1a2d42" stroke="#66bb6a" stroke-width="1"/>
+                    <text x="941" y="212" text-anchor="middle" fill="#66bb6a" font-family="DM Sans" font-size="8">Committees</text>
+                    <text x="941" y="222" text-anchor="middle" fill="#b8cce0" font-family="DM Sans" font-size="7">Finance·Dev·Pgm</text>
+                    <line x1="826" y1="250" x2="900" y2="268" stroke="#66bb6a" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+                    <rect x="902" y="258" rx="8" width="78" height="28" fill="#1a2d42" stroke="#66bb6a" stroke-width="1"/>
+                    <text x="941" y="272" text-anchor="middle" fill="#66bb6a" font-family="DM Sans" font-size="8">Dual Boards</text>
+                    <text x="941" y="282" text-anchor="middle" fill="#b8cce0" font-family="DM Sans" font-size="7">c3 + c4 separate</text>
+
+                    <!-- Branch 4: Comms (bottom-right) -->
+                    <line x1="590" y1="290" x2="700" y2="360" stroke="#ce93d8" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+                    <circle cx="735" cy="385" r="34" fill="#ce93d8" fill-opacity="0.12" stroke="#ce93d8" stroke-width="1.5"/>
+                    <text x="735" y="381" text-anchor="middle" fill="#ce93d8" font-family="DM Sans" font-size="9" font-weight="700">Comms &amp;</text>
+                    <text x="735" y="393" text-anchor="middle" fill="#ce93d8" font-family="DM Sans" font-size="8">Media</text>
+                    <!-- sub -->
+                    <line x1="768" y1="390" x2="840" y2="400" stroke="#ce93d8" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+                    <rect x="842" y="388" rx="8" width="90" height="28" fill="#1a2d42" stroke="#ce93d8" stroke-width="1"/>
+                    <text x="887" y="401" text-anchor="middle" fill="#ce93d8" font-family="DM Sans" font-size="8">Social Media Consultant</text>
+                    <text x="887" y="411" text-anchor="middle" fill="#b8cce0" font-family="DM Sans" font-size="7">Reports to ED3</text>
+
+                    <!-- Branch 5: Events (bottom) -->
+                    <line x1="550" y1="300" x2="550" y2="370" stroke="#ff8a65" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+                    <circle cx="550" cy="405" r="34" fill="#ff8a65" fill-opacity="0.12" stroke="#ff8a65" stroke-width="1.5"/>
+                    <text x="550" y="401" text-anchor="middle" fill="#ff8a65" font-family="DM Sans" font-size="9" font-weight="700">Events &amp;</text>
+                    <text x="550" y="413" text-anchor="middle" fill="#ff8a65" font-family="DM Sans" font-size="8">Convenings</text>
+                    <!-- sub -->
+                    <line x1="516" y1="415" x2="440" y2="440" stroke="#ff8a65" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+                    <rect x="360" y="432" rx="8" width="78" height="28" fill="#1a2d42" stroke="#ff8a65" stroke-width="1"/>
+                    <text x="399" y="446" text-anchor="middle" fill="#ff8a65" font-family="DM Sans" font-size="8">Annual + Quarterly</text>
+                    <text x="399" y="456" text-anchor="middle" fill="#b8cce0" font-family="DM Sans" font-size="7">ED3 owns (~120 hrs)</text>
+
+                    <!-- Branch 6: HR (bottom-left) -->
+                    <line x1="505" y1="285" x2="380" y2="360" stroke="#f48fb1" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+                    <circle cx="348" cy="385" r="34" fill="#f48fb1" fill-opacity="0.12" stroke="#f48fb1" stroke-width="1.5"/>
+                    <text x="348" y="381" text-anchor="middle" fill="#f48fb1" font-family="DM Sans" font-size="9" font-weight="700">HR &amp;</text>
+                    <text x="348" y="393" text-anchor="middle" fill="#f48fb1" font-family="DM Sans" font-size="8">People Ops</text>
+                    <!-- sub -->
+                    <line x1="315" y1="390" x2="240" y2="400" stroke="#f48fb1" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+                    <rect x="160" y="388" rx="8" width="78" height="28" fill="#1a2d42" stroke="#f48fb1" stroke-width="1"/>
+                    <text x="199" y="401" text-anchor="middle" fill="#f48fb1" font-family="DM Sans" font-size="8">EDs manage state</text>
+                    <text x="199" y="411" text-anchor="middle" fill="#b8cce0" font-family="DM Sans" font-size="7">staff HR issues</text>
+
+                    <!-- Branch 7: OKR/Accountability (left) -->
+                    <line x1="492" y1="240" x2="350" y2="240" stroke="#80cbc4" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+                    <circle cx="310" cy="240" r="36" fill="#80cbc4" fill-opacity="0.12" stroke="#80cbc4" stroke-width="1.5"/>
+                    <text x="310" y="236" text-anchor="middle" fill="#80cbc4" font-family="DM Sans" font-size="9" font-weight="700">OKR &amp;</text>
+                    <text x="310" y="248" text-anchor="middle" fill="#80cbc4" font-family="DM Sans" font-size="8">Accountability</text>
+                    <!-- sub -->
+                    <line x1="274" y1="228" x2="200" y2="210" stroke="#80cbc4" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+                    <rect x="118" y="198" rx="8" width="80" height="28" fill="#1a2d42" stroke="#80cbc4" stroke-width="1"/>
+                    <text x="158" y="212" text-anchor="middle" fill="#80cbc4" font-family="DM Sans" font-size="8">Quarterly OKRs</text>
+                    <text x="158" y="222" text-anchor="middle" fill="#b8cce0" font-family="DM Sans" font-size="7">3 EDs self-report</text>
+                    <line x1="274" y1="252" x2="200" y2="268" stroke="#80cbc4" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+                    <rect x="118" y="258" rx="8" width="80" height="28" fill="#1a2d42" stroke="#80cbc4" stroke-width="1"/>
+                    <text x="158" y="272" text-anchor="middle" fill="#80cbc4" font-family="DM Sans" font-size="8">PM Dashboard</text>
+                    <text x="158" y="282" text-anchor="middle" fill="#b8cce0" font-family="DM Sans" font-size="7">Asana/Monday</text>
+
+                    <!-- Branch 8: Strategy/Vision (top-left) -->
+                    <line x1="500" y1="198" x2="370" y2="130" stroke="#fff176" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+                    <circle cx="338" cy="110" r="36" fill="#fff176" fill-opacity="0.1" stroke="#fff176" stroke-width="1.5"/>
+                    <text x="338" y="106" text-anchor="middle" fill="#fff176" font-family="DM Sans" font-size="9" font-weight="700">Vision &amp;</text>
+                    <text x="338" y="118" text-anchor="middle" fill="#fff176" font-family="DM Sans" font-size="8">Strategy</text>
+                    <!-- sub -->
+                    <line x1="302" y1="102" x2="225" y2="82" stroke="#fff176" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+                    <rect x="130" y="70" rx="8" width="92" height="28" fill="#1a2d42" stroke="#fff176" stroke-width="1"/>
+                    <text x="176" y="84" text-anchor="middle" fill="#fff176" font-family="DM Sans" font-size="8">c3: Education Policy</text>
+                    <text x="176" y="94" text-anchor="middle" fill="#b8cce0" font-family="DM Sans" font-size="7">Research + Programs</text>
+                    <line x1="302" y1="118" x2="225" y2="136" stroke="#fff176" stroke-width="1" stroke-dasharray="3,3" opacity="0.35"/>
+                    <rect x="130" y="124" rx="8" width="92" height="28" fill="#1a2d42" stroke="#fff176" stroke-width="1"/>
+                    <text x="176" y="138" text-anchor="middle" fill="#fff176" font-family="DM Sans" font-size="8">c4: Political Advocacy</text>
+                    <text x="176" y="148" text-anchor="middle" fill="#b8cce0" font-family="DM Sans" font-size="7">Elections + Lobbying</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: Target CEO Time Allocation -->
+    <div class="slide" data-slide="11">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:380px;height:380px;top:-90px;right:-80px;background:#f5a623;opacity:0.1;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-60px;left:-45px;background:#4fc3f7;opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <p class="text-accent-1 uppercase tracking-[4px] text-xs font-semibold mb-2 reveal">Target State</p>
+            <h2 class="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-bold mb-5 reveal">Ideal CEO Time Allocation (Post-120 Days)</h2>
+            <div class="grid grid-cols-2 gap-6 reveal">
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-6">
+                    <p class="text-text-muted text-xs uppercase tracking-wider mb-5">Target Allocation</p>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-sm font-semibold text-text">Fundraising & Development</span>
+                                <span class="text-accent-1 font-bold text-sm">30%</span>
+                            </div>
+                            <div class="bar-track"><div class="bar-fill bg-linear-to-r from-accent-1 to-amber-400" data-width="30" style="width:0%;"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-sm font-semibold text-text">National Legislative Strategy</span>
+                                <span class="text-accent-2 font-bold text-sm">25%</span>
+                            </div>
+                            <div class="bar-track"><div class="bar-fill bg-linear-to-r from-accent-2 to-sky-400" data-width="25" style="width:0%;"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-sm font-semibold text-text">Board & External Affairs</span>
+                                <span class="text-accent-3 font-bold text-sm">20%</span>
+                            </div>
+                            <div class="bar-track"><div class="bar-fill bg-linear-to-r from-accent-3 to-green-400" data-width="20" style="width:0%;"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-sm font-semibold text-text">Staff Leadership & Culture</span>
+                                <span style="color:#ce93d8;" class="font-bold text-sm">15%</span>
+                            </div>
+                            <div class="bar-track"><div class="bar-fill" style="background: linear-gradient(to right, #ce93d8, #ba68c8);width:0%;" data-width="15"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-sm font-semibold text-text">Admin & Operations</span>
+                                <span class="text-text-muted font-bold text-sm">10%</span>
+                            </div>
+                            <div class="bar-track"><div class="bar-fill bg-linear-to-r from-text-muted to-slate-500" data-width="10" style="width:0%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5">
+                        <p class="text-accent-1 text-xs font-bold uppercase tracking-wider mb-3">What This Unlocks</p>
+                        <ul class="text-text-secondary text-sm space-y-2">
+                            <li>🔓 CEO focuses on <span class="text-text font-semibold">growing the funding base</span> — the most sustainable scaling lever</li>
+                            <li>🔓 EDs become <span class="text-text font-semibold">true state champions</span> — not order-takers</li>
+                            <li>🔓 Board is <span class="text-text font-semibold">activated as a strategic asset</span> — not a reporting burden</li>
+                            <li>🔓 Dual-entity compliance <span class="text-text font-semibold">risk is reduced</span> through clear lane separation</li>
+                        </ul>
+                    </div>
+                    <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-5">
+                        <p class="text-accent-2 text-xs font-bold uppercase tracking-wider mb-3">Key Tools for the Journey</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <span class="bg-surface rounded-lg px-3 py-2 text-xs text-text-secondary font-medium">Asana / Monday</span>
+                            <span class="bg-surface rounded-lg px-3 py-2 text-xs text-text-secondary font-medium">Salesforce NPSP</span>
+                            <span class="bg-surface rounded-lg px-3 py-2 text-xs text-text-secondary font-medium">OKR Dashboard</span>
+                            <span class="bg-surface rounded-lg px-3 py-2 text-xs text-text-secondary font-medium">Loom (async video)</span>
+                            <span class="bg-surface rounded-lg px-3 py-2 text-xs text-text-secondary font-medium">Slack Channels</span>
+                            <span class="bg-surface rounded-lg px-3 py-2 text-xs text-text-secondary font-medium">Google Workspace</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: CLOSING -->
+    <div class="slide" data-slide="12">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:520px;height:520px;top:-120px;right:-100px;background:#f5a623;opacity:0.14;"></div>
+            <div class="blob" style="width:320px;height:320px;bottom:-80px;left:-60px;background:#4fc3f7;opacity:0.11;"></div>
+            <div class="blob" style="width:220px;height:220px;top:45%;left:10%;background:#66bb6a;opacity:0.09;"></div>
+        </div>
+        <canvas class="particle-canvas" style="position:absolute;inset:0;z-index:1;"></canvas>
+        <div class="content text-center">
+            <div class="text-[72px] mb-4 animate-[float_3s_ease-in-out_infinite]">🎯</div>
+            <h2 class="font-display text-[clamp(2rem,5vw,3.8rem)] font-black bg-linear-to-br from-accent-1 via-accent-2 to-accent-1 bg-clip-text text-transparent mb-4 reveal">The CEO as Architect,</h2>
+            <h2 class="font-display text-[clamp(2rem,5vw,3.8rem)] font-black bg-linear-to-br from-accent-2 via-accent-3 to-accent-2 bg-clip-text text-transparent mb-6 reveal">Not Firefighter</h2>
+            <div class="grid grid-cols-3 gap-4 mb-6 reveal">
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4">
+                    <p class="text-accent-1 font-black text-2xl stat-glow glow-pulse" data-count="30">0</p>
+                    <p class="text-text-muted text-xs mt-1 uppercase tracking-wider">Day Foundation</p>
+                    <p class="text-text-secondary text-xs mt-1">Stop · Delegate · Systemize</p>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4">
+                    <p class="text-accent-2 font-black text-2xl stat-glow" data-count="90">0</p>
+                    <p class="text-text-muted text-xs mt-1 uppercase tracking-wider">Day Systems</p>
+                    <p class="text-text-secondary text-xs mt-1">OKRs · Reviews · Rhythms</p>
+                </div>
+                <div class="bg-glass-bg backdrop-blur-xl border border-glass-border rounded-2xl p-4">
+                    <p class="text-accent-3 font-black text-2xl stat-glow" data-count="120">0</p>
+                    <p class="text-text-muted text-xs mt-1 uppercase tracking-wider">Day Scaling</p>
+                    <p class="text-text-secondary text-xs mt-1">Board · Vision · Growth</p>
+                </div>
+            </div>
+            <p class="text-text-muted text-sm tracking-wider reveal">"The work of 11 million students across 5 Southern states demands a CEO<br/>who leads from strength — not from busyness."</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-controls">
+    <button class="nav-btn" onclick="changeSlide(-1)">&#8249;</button>
+    <div class="slide-dots" id="dots"></div>
+    <button class="nav-btn" onclick="changeSlide(1)">&#8250;</button>
+    <span class="slide-counter" id="counter">1 / 12</span>
+</div>
+
+<script>
+    let current = 1;
+    const total = document.querySelectorAll(".slide").length;
+    const dotsContainer = document.getElementById("dots");
+    const counter = document.getElementById("counter");
+    for (let i = 1; i <= total; i++) {
+        const dot = document.createElement("div");
+        dot.className = "dot" + (i === 1 ? " active" : "");
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+    }
+    function goToSlide(n) {
+        const prev = document.querySelector(".slide.active");
+        const next = document.querySelector(`.slide[data-slide="${n}"]`);
+        if (prev) prev.classList.remove("active");
+        if (next) { next.classList.add("active"); animateSlide(next); }
+        current = n; updateNav();
+    }
+    function changeSlide(dir) {
+        let next = current + dir;
+        if (next < 1) next = total;
+        if (next > total) next = 1;
+        goToSlide(next);
+    }
+    function updateNav() {
+        document.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i + 1 === current));
+        counter.textContent = current + " / " + total;
+    }
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); changeSlide(1); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); changeSlide(-1); }
+    });
+    let touchStartX = 0;
+    document.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; });
+    document.addEventListener("touchend", (e) => {
+        const diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1);
+    });
+
+    function animateSlide(slide) {
+        slide.querySelectorAll(".reveal").forEach((el, i) => {
+            el.style.transition = "none"; el.style.opacity = "0"; el.style.transform = "translateY(20px)";
+            el.offsetHeight;
+            const delay = i * 0.08;
+            el.style.transition = `opacity 0.35s ease ${delay}s, transform 0.35s ease ${delay}s`;
+            el.style.opacity = "1"; el.style.transform = "translateY(0px)";
+        });
+        animateSlideEffects(slide);
+    }
+    function animateSlideEffects(slide) {
+        // Counters
+        slide.querySelectorAll("[data-count]:not(.counted)").forEach(el => {
+            el.classList.add("counted");
+            const target = parseInt(el.dataset.count);
+            const suffix = el.dataset.suffix || "", prefix = el.dataset.prefix || "";
+            let cur = 0; const step = target / 40;
+            const timer = setInterval(() => { cur += step; if (cur >= target) { cur = target; clearInterval(timer); } el.textContent = prefix + Math.round(cur) + suffix; }, 30);
+        });
+        // Bar fills
+        slide.querySelectorAll(".bar-fill:not(.fill-init)").forEach((bar, i) => {
+            bar.classList.add("fill-init");
+            bar.style.width = "0%"; bar.style.transition = `width 0.6s ease ${i * 0.1}s`;
+            bar.offsetHeight; bar.style.width = (bar.dataset.width || "0") + "%";
+        });
+    }
+
+    document.addEventListener("mousemove", (e) => {
+        const spotlight = document.querySelector(".mouse-spotlight");
+        if (spotlight) spotlight.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(245,166,35,0.06), transparent 40%)`;
+    });
+
+    window.initParticles = function(canvas, options) {
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
+        const interactive = options.interactive !== false;
+        const count = options.count || (interactive ? 55 : 18);
+        let mx = -1000, my = -1000;
+        const particles = Array.from({ length: count }, () => ({
+            x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+            size: Math.random() * 2.5 + 0.8, alpha: Math.random() * 0.3 + 0.08
+        }));
+        if (interactive) {
+            canvas.addEventListener("mousemove", (e) => { const rect = canvas.getBoundingClientRect(); mx = e.clientX - rect.left; my = e.clientY - rect.top; });
+            canvas.addEventListener("mouseleave", () => { mx = -1000; my = -1000; });
+        }
+        (function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                if (interactive) { const dx = p.x - mx, dy = p.y - my, dist = Math.sqrt(dx*dx+dy*dy); if (dist < 120) { const force = (120-dist)/120*2; p.vx += (dx/dist)*force*0.1; p.vy += (dy/dist)*force*0.1; } }
+                p.vx *= 0.98; p.vy *= 0.98; p.x += p.vx; p.y += p.vy;
+                if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
+                if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+                ctx.fillStyle = `rgba(245,166,35,${p.alpha})`; ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        })();
+    };
+    document.querySelectorAll(".particle-canvas").forEach(c => window.initParticles(c, { interactive: true, count: 55 }));
+    document.querySelectorAll(".particle-canvas-ambient").forEach(c => window.initParticles(c, { interactive: false, count: 18 }));
+
+    try { animateSlide(document.querySelector(".slide.active")); } catch(e) { console.warn(e); }
+</script>
+</body>
+</html>
